@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { env } from "@/lib/env";
+import { devSignInAllowed } from "@/lib/env";
 import { readSession } from "@/lib/auth/session";
 import { Icon } from "@/components/icons";
 import { DevLoginForm } from "./dev-login-form";
@@ -8,8 +8,7 @@ export const metadata = { title: "Sign in" };
 
 export default async function LoginPage() {
   if (await readSession()) redirect("/overview");
-  const { AUTH_MODE, NODE_ENV } = env();
-  const devMode = AUTH_MODE === "dev" && NODE_ENV !== "production";
+  const devMode = devSignInAllowed();
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
@@ -43,7 +42,7 @@ export default async function LoginPage() {
           {devMode && (
             <div className="mt-6 rounded-2xl bg-amber-soft p-5 ring-1 ring-amber/25">
               <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber">
-                <Icon name="alert" size={13} /> Developer sign-in · local only
+                <Icon name="alert" size={13} /> Developer sign-in · {process.env.NODE_ENV === "production" ? "public demo" : "local only"}
               </p>
               <DevLoginForm />
             </div>

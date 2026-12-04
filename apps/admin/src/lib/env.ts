@@ -9,6 +9,9 @@ const schema = z
     DATA_MODE: z.enum(["mock", "live"]).default("mock"),
     BACKEND_URL: z.url().default("http://localhost:3000"),
     AUTH_MODE: z.enum(["dev", "oidc"]).default("dev"),
+    // Opt-in public demo: allows mock data and the developer role picker in a production build.
+    // Anyone with the URL can sign in as any role, so never enable it with real data.
+    DEMO_MODE: z.stringbool().default(false),
     ADMIN_SESSION_SECRET: z
       .string()
       .min(32, "ADMIN_SESSION_SECRET must be at least 32 characters")
@@ -18,11 +21,11 @@ const schema = z
     OIDC_CLIENT_SECRET: z.string().optional(),
   })
   .superRefine((env, ctx) => {
-    if (env.NODE_ENV === "production" && env.AUTH_MODE === "dev") {
-      ctx.addIssue({ code: "custom", message: "AUTH_MODE=dev is not allowed in production" });
+    if (env.NODE_ENV === "production" && env.AUTH_MODE === "dev" && !env.DEMO_MODE) {
+      ctx.addIssue({ code: "custom", message: "AUTH_MODE=dev is not allowed in production (set DEMO_MODE=true for a public demo)" });
     }
-    if (env.NODE_ENV === "production" && env.DATA_MODE === "mock") {
-      ctx.addIssue({ code: "custom", message: "DATA_MODE=mock is not allowed in production" });
+    if (env.NODE_ENV === "production" && env.DATA_MODE === "mock" && !env.DEMO_MODE) {
+      ctx.addIssue({ code: "custom", message: "DATA_MODE=mock is not allowed in production (set DEMO_MODE=true for a public demo)" });
     }
     if (env.AUTH_MODE === "oidc" && !(env.OIDC_ISSUER && env.OIDC_CLIENT_ID && env.OIDC_CLIENT_SECRET)) {
       ctx.addIssue({ code: "custom", message: "AUTH_MODE=oidc needs OIDC_ISSUER, OIDC_CLIENT_ID and OIDC_CLIENT_SECRET" });
@@ -44,4 +47,9 @@ export function env(): Env {
     cached = parsed.data;
   }
   return cached;
+}
+
+/** The developer role picker is allowed locally, or in production only when DEMO_MODE is on. */
+export function devSignInAllowed(e: Env = env()): boolean {
+  return e.AUTH_MODE === "dev" && (e.NODE_ENV !== "production" || e.DEMO_MODE);
 }

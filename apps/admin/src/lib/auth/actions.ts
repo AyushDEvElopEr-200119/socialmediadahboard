@@ -4,7 +4,7 @@ import { randomUUID, createHash } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { env } from "@/lib/env";
+import { devSignInAllowed } from "@/lib/env";
 import { recordAdminAction } from "@/lib/audit/record";
 import { dataSource } from "@/lib/data/source";
 import { describeError } from "@/lib/api/problem";
@@ -16,10 +16,9 @@ export type ActionState = { error?: string; requestId?: string | null } | undefi
 
 const devLoginSchema = z.object({ role: z.enum(ROLES) });
 
-/** Local development only: pick a role instead of SSO. Refused unless AUTH_MODE=dev outside production. */
+/** Local development only: pick a role instead of SSO. Refused unless devSignInAllowed(). */
 export async function devLogin(_: ActionState, form: FormData): Promise<ActionState> {
-  const e = env();
-  if (e.AUTH_MODE !== "dev" || e.NODE_ENV === "production") return { error: "Developer sign-in is disabled." };
+  if (!devSignInAllowed()) return { error: "Developer sign-in is disabled." };
   const parsed = devLoginSchema.safeParse({ role: form.get("role") });
   if (!parsed.success) return { error: "Choose a role." };
 
