@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * Theme taken from the mobile app UI (Mobile App UI — AI Social Lifestyle):
+ * near-black canvas, coral as the primary accent, lime for Goodwill, lavender for AI,
+ * teal for confirmed/healthy, amber for pending, pink for Dates.
+ * Status is never colour alone: always icon + label.
+ */
+@theme {
+  --color-canvas: #0b0a0f;
+  --color-surface: #15141b;
+  --color-surface-2: #1e1d26;
+  --color-surface-3: #282733;
+  --color-line: #2a2934;
+  --color-ink: #f5f4f7;
+  --color-ink-2: #a3a1ae;
+  --color-ink-3: #6e6c7a;
+
+  /* Brand accents (UI: buttons, chips, icons, text) */
+  --color-coral: #ff5a36;
+  --color-coral-soft: #2a1611;
+  --color-lime: #d7f24b;
+  --color-lime-soft: #1c2110;
+  --color-lavender: #a594ff;
+  --color-lavender-soft: #1d1a33;
+  --color-teal: #4fd1b5;
+  --color-teal-soft: #10241f;
+  --color-amber: #ffb547;
+  --color-amber-soft: #2a200f;
+  --color-pink: #ff8fa3;
+  --color-pink-soft: #2a1519;
+  --color-sky: #8fb4ff;
+  --color-sky-soft: #161c2e;
+
+  /* Chart fills: same hues stepped into the dark-surface band (validated, order fixed) */
+  --color-series-1: #f2522f;
+  --color-series-2: #14957b;
+  --color-series-3: #7c68e6;
+  --color-series-4: #8aa512;
+
+  /* Status (reserved) */
+  --color-good: #4fd1b5;
+  --color-warning: #ffb547;
+  --color-critical: #ff4d6d;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Base rules live in the base layer so utility classes can override them. */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-coral);
+    color: #0b0a0f;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "admin",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "-y",
+        "pnpm@12.9.1",
+        "--filter",
+        "admin",
+        "dev"
+      ],
+      "port": 3001
+    }
+  ]
+}

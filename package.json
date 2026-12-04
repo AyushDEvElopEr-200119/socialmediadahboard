@@ -1,0 +1,12 @@
+{
+  "name": "social-platform-web",
+  "private": true,
+  "packageManager": "pnpm@12.9.1",
+  "scripts": {
+    "dev": "pnpm --filter admin dev",
+    "build": "pnpm --filter admin build",
+    "lint": "pnpm --filter admin lint",
+    "test": "pnpm --filter admin test",
+    "typecheck": "pnpm --filter admin typecheck"
+  }
+}

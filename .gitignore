@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env*
+!.env.example
+*.pem
+coverage/
+.next/
+*.tsbuildinfo
+.claude/settings.local.json
